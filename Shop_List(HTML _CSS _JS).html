@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- saved from url=(0097)file:///C:/Users/PATEL%20PARAM/AppData/Local/Microsoft/Windows/INetCache/IE/NVZXYZ09/shop[1].html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop List (HTML + CSS + JS)</title>
+
+    <!-- CSS PART -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: rgb(246, 243, 243);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            width: 350px;
+            padding: 25px;
+            border-radius: 10px;
+            background: #1b2c49;
+            box-shadow: 0 0 10px rgba(0,0,0,0.4);
+        }
+        h2 {
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+        button {
+            width: 48%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            background: #6366f1;
+            color: rgb(254, 248, 248);
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button.remove {
+            background: #ef4444;
+        }
+        ul {
+            margin-top: 15px;
+            padding: 0;
+            list-style: none;
+        }
+        ul li {
+            padding: 8px;
+            background: #334155;
+            margin-top: 5px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Shop List Project</h2>
+
+        <input type="text" id="itemInput" placeholder="Enter item...">
+
+        <button onclick="addItem()">Add</button>
+        <button class="remove" onclick="removeItem()">Remove</button>
+
+        <h3>Your List:</h3>
+        <ul id="shopList"></ul>
+    </div>
+
+    <!-- JAVASCRIPT PART (Python logic converted) -->
+    <script>
+        let shop = [];   // same as Python list
+
+        function renderList() {
+            let list = document.getElementById("shopList");
+            list.innerHTML = "";
+
+            shop.forEach(item => {
+                let li = document.createElement("li");
+                li.textContent = item;
+                list.appendChild(li);
+            });
+        }
+
+        function addItem() {
+            let item = document.getElementById("itemInput").value.trim();
+            if (item === "") return alert("Enter an item first!");
+            shop.push(item);   // Python: shop.append(item)
+            document.getElementById("itemInput").value = "";
+            renderList();
+        }
+
+        function removeItem() {
+            let item = document.getElementById("itemInput").value.trim();
+            if (item === "") return alert("Type exact item to remove.");
+
+            let index = shop.indexOf(item);
+            if (index !== -1) {
+                shop.splice(index, 1);  // Python: shop.remove(item)
+                renderList();
+            } else {
+                alert("Item not found.");
+            }
+            document.getElementById("itemInput").value = "";
+        }
+    </script>
+
+
+
+</body></html>
